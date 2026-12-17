@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="灵感乐高">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23F7F6F3'/%3E%3Crect x='36' y='46' width='108' height='92' rx='14' fill='%23FFFFFF' stroke='%2337352F' stroke-width='7'/%3E%3Crect x='54' y='34' width='26' height='14' rx='5' fill='%235B8FB9'/%3E%3Crect x='100' y='34' width='26' height='14' rx='5' fill='%23C99A3B'/%3E%3Cline x1='58' y1='78' x2='122' y2='78' stroke='%2337352F' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='58' y1='104' x2='104' y2='104' stroke='%23787774' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23F7F6F3'/%3E%3Crect x='36' y='46' width='108' height='92' rx='14' fill='%23FFFFFF' stroke='%2337352F' stroke-width='7'/%3E%3Crect x='54' y='34' width='26' height='14' rx='5' fill='%235B8FB9'/%3E%3Crect x='100' y='34' width='26' height='14' rx='5' fill='%23C99A3B'/%3E%3Cline x1='58' y1='78' x2='122' y2='78' stroke='%2337352F' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='58' y1='104' x2='104' y2='104' stroke='%23787774' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>灵感乐高 · 短篇素材库</title>
+  <style>
+    /* ==========================================================================
+       1. 设计系统与变量 (Notion 白色简约文艺风)
+       ========================================================================== */
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-card: #F7F6F3;
+      --bg-hover: rgba(55, 53, 47, 0.055);
+      --bg-active: rgba(55, 53, 47, 0.09);
+      --border-light: #E9E9E7;
+      --border-strong: #D3D1CB;
+      --text-primary: #37352F;
+      --text-secondary: #787774;
+      --text-muted: #9B9A97;
+      --accent-dark: #2F2E2B;
+      --warn-bg: #FBF3DB;
+      --warn-text: #8F6414;
+      --danger-bg: #FBE9E7;
+      --danger-text: #C43E2F;
+      --success-text: #448361;
+
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --transition: all 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    input, textarea {
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       2. 顶部导航栏
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: calc(12px + env(safe-area-inset-top)) 24px 12px;
+    }
+
+    .navbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .save-status.saving {
+      color: var(--warn-text);
+      background: var(--warn-bg);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      max-width: 560px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      background: var(--bg-main);
+      border-color: var(--border-strong);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--text-muted);
+      display: none;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .search-clear:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-notion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .btn-notion:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: #1A1917;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       3. 主容器与通用区块头
+       ========================================================================== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+    }
+
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-left: 6px;
+    }
+
+    /* ==========================================================================
+       4. 上半区：随机灵感抽取台
+       ========================================================================== */
+    .slot-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .slot-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .slot-card:hover {
+      border-color: var(--border-strong);
+      background: #FCFBF9;
+    }
+
+    .slot-card.locked {
+      border-color: #B9B6AE;
+      background: #FAF9F6;
+      cursor: default;
+    }
+
+    .slot-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-cat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      max-width: 75%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lock-btn {
+      font-size: 13px;
+      padding: 4px 7px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .lock-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .slot-card.locked .lock-btn {
+      background: var(--bg-active);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .slot-value {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+      padding: 14px 6px 8px;
+      line-height: 1.45;
+      word-break: break-word;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .slot-value.empty {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .slot-value.rolling {
+      opacity: 0.55;
+      transform: scale(0.97);
+    }
+
+    .slot-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .slot-card:not(.locked):hover .slot-hint {
+      opacity: 1;
+    }
+
+    .slot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       5. 中间区：素材乐高库
+       ========================================================================== */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cat-column {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .cat-tools {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0.65;
+      transition: var(--transition);
+    }
+
+    .cat-column:hover .cat-tools {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-active);
+      color: var(--text-primary);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* 录入区 */
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cat-input {
+      flex: 1;
+      padding: 7px 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .cat-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .cat-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .cat-textarea:focus {
+      border-color: var(--border-strong);
+    }
+
+    .input-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mode-toggle {
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .mode-toggle:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .dup-alert {
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      line-height: 1.4;
+      display: none;
+    }
+
+    .dup-alert.error {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .dup-alert.warn {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* 词条列表 */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .item-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .item-list::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      background: var(--bg-main);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .item-row:hover {
+      border-color: var(--border-light);
+      background: #FCFBF9;
+    }
+
+    .item-text {
+      flex: 1;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+
+    .item-text mark {
+      background: #FDECC8;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .item-row:hover .item-actions {
+      opacity: 1;
+    }
+
+    .item-empty {
+      text-align: center;
+      padding: 18px 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. 下半区：灵感收藏夹
+       ========================================================================== */
+    .fav-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .fav-header-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .fav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fav-list.collapsed {
+      display: none;
+    }
+
+    .fav-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fav-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fav-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .fav-tag {
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .fav-sep {
+      color: var(--text-muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .fav-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .fav-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .fav-note-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      transition: var(--transition);
+    }
+
+    .fav-note-wrap:focus-within {
+      border-color: var(--border-strong);
+    }
+
+    .fav-note-icon {
+      font-size: 13px;
+      margin-top: 2px;
+      user-select: none;
+    }
+
+    .fav-note {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 24px;
+      overflow: hidden;
+    }
+
+    .fav-empty {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       7. 模态框与轻提示 (Toast)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      animation: modalIn 0.18s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-action-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      width: 100%;
+    }
+
+    .modal-action-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .modal-action-item.danger:hover {
+      background: var(--danger-bg);
+      border-color: #E8B4AE;
+      color: var(--danger-text);
+    }
+
+    .modal-action-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .modal-action-info span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    /* 云同步表单样式（复用 Notion 变量） */
+    .sync-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sync-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sync-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sync-checkbox-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent-dark);
+      cursor: pointer;
+    }
+
+    .sync-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .sync-status-box {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      line-height: 1.5;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      animation: toastIn 0.2s ease;
+      white-space: nowrap;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       8. 响应式适配 (移动端)
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .navbar { padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+      .container { padding: 20px 16px 0; }
+      .slot-stage { padding: 16px; }
+      .slot-grid { grid-template-columns: 1fr; }
+      .library-grid { grid-template-columns: 1fr; }
+      .nav-actions { max-width: 100%; width: 100%; flex-wrap: wrap; }
+      .search-box { max-width: 100%; flex-basis: 100%; }
+      .item-actions { opacity: 1; }
+      .sync-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-title">📖 灵感乐高 · 短篇素材库</div>
+        <span id="saveStatus" class="save-status">✓ 已自动保存</span>
+      </div>
+      <div class="nav-actions">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="搜索全库素材..." autocomplete="off">
+          <button id="clearSearchBtn" class="search-clear" title="清空搜索">×</button>
+        </div>
+        <button class="btn-notion" id="openSyncBtn">☁️ 云同步</button>
+        <button class="btn-notion" id="openBackupBtn">📦 导出 / 备份</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 上半区：随机灵感抽取台 -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          ✨ 随机灵感抽取台
+          <span class="section-subtitle">点击未锁定卡片可单独换词，锁定心仪元素后再抽</span>
+        </h2>
+      </div>
+      <div class="slot-stage">
+        <div id="slotGrid" class="slot-grid"></div>
+        <div class="slot-actions">
+          <button id="drawAllBtn" class="btn-primary">🎲 随机抽取组合</button>
+          <button id="favCurrentBtn" class="btn-secondary">♡ 收藏当前组合</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中间区：素材乐高库 -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          🧱 素材乐高库
+          <span id="totalCountText" class="section-subtitle">共 0 条素材</span>
+        </h2>
+        <button id="addCatBtn" class="btn-notion">＋ 新建分类</button>
+      </div>
+      <div id="libraryGrid" class="library-grid"></div>
+    </section>
+
+    <!-- 下半区：灵感收藏夹 -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          🗂️ 灵感收藏夹
+          <span id="favCountText" class="section-subtitle">已存 0 个脑洞</span>
+        </h2>
+        <button id="toggleFavBtn" class="fav-header-btn">收起 ▴</button>
+      </div>
+      <div id="favList" class="fav-list"></div>
+    </section>
+
+  </main>
+
+  <!-- 导出 / 备份模态框 -->
+  <div id="backupModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">📦 数据备份与导出</h3>
+        <button class="icon-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="modal-action-item" id="exportJsonBtn">
+          <div class="modal-action-info">
+            <strong>导出 JSON 备份文件</strong>
+            <span>下载全部素材、分类与灵感速记，防丢或跨设备迁移</span>
+          </div>
+          <span>↓</span>
+        </button>
+        <button class="modal-action-item" id="importJsonBtn">
+          <div class="modal-action-info">
+            <strong>导入 JSON 恢复数据</strong>
+            <span>从本地备份文件恢复（将覆盖当前数据）</span>
+          </div>
+          <span>↑</span>
+        </button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        <button class="modal-action-item" id="copyMdBtn">
+          <div class="modal-action-info">
+            <strong>一键复制为 Markdown 表格</strong>
+            <span>直接粘贴到 Notion、Obsidian 或飞书文档</span>
+          </div>
+          <span>📋</span>
+        </button>
+        <button class="modal-action-item danger" id="resetDefaultBtn">
+          <div class="modal-action-info">
+            <strong id="resetDefaultTitle">恢复默认预置素材</strong>
+            <span id="resetDefaultDesc">清空当前修改，重置为初始的 4 个爆款素材池</span>
+          </div>
+          <span>↺</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Gist 云同步模态框 -->
+  <div id="syncModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">☁️ GitHub Gist 云同步</h3>
+        <button class="icon-btn" onclick="closeModal('syncModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sync-field">
+          <label for="gistTokenInput">GitHub Personal Access Token</label>
+          <input type="password" id="gistTokenInput" class="cat-input" placeholder="ghp_...（仅需勾选 gist 权限）" autocomplete="off">
+        </div>
+        <div class="sync-field">
+          <label for="gistIdInput">Gist ID</label>
+          <input type="text" id="gistIdInput" class="cat-input" placeholder="首次推送留空，将自动创建私密 Gist" autocomplete="off">
+        </div>
+        <label class="sync-checkbox-row" for="autoSyncCheckbox">
+          <input type="checkbox" id="autoSyncCheckbox">
+          <span>开启自动双向同步（修改 2 秒后自动推送，打开时自动拉取）</span>
+        </label>
+        <div class="sync-actions">
+          <button class="btn-primary" id="pushGistBtn" style="padding: 8px 14px; font-size: 13px;">⬆️ 推送到云端</button>
+          <button class="btn-secondary" id="pullGistBtn" style="padding: 8px 14px; font-size: 13px;">⬇️ 从云端拉取</button>
+        </div>
+        <div id="syncStatusBox" class="sync-status-box">
+          同步状态：尚未配置（Token 仅保存在当前设备本地，不会随数据导出）
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用输入/确认模态框（替代 alert/confirm/prompt） -->
+  <div id="dialogModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="dialogTitle" class="modal-title">提示</h3>
+        <button class="icon-btn" onclick="closeModal('dialogModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="dialogMessage" style="font-size: 13px; color: var(--text-secondary);"></p>
+        <input type="text" id="dialogInput" class="cat-input" style="display:none;" placeholder="请输入名称...">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-notion" onclick="closeModal('dialogModal')">取消</button>
+        <button id="dialogConfirmBtn" class="btn-primary" style="padding: 7px 16px; font-size: 13px;">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    /* ==========================================================================
+       1. 莫兰迪色系配置与默认预置数据
+       ========================================================================== */
+    const MORANDI_PALETTE = [
+      { bg: '#EBF3F9', dot: '#5B8FB9' }, // 雾霾蓝
+      { bg: '#FBF3DB', dot: '#C99A3B' }, // 浅米杏
+      { bg: '#FBE9E7', dot: '#C96A5B' }, // 浅雾粉
+      { bg: '#EDF3EC', dot: '#5D8A66' }, // 鼠尾草绿
+      { bg: '#F4F0F7', dot: '#8E6BA8' }  // 浅丁香紫
+    ];
+
+    const STORAGE_KEY = 'inspiration_lego_short_story_v1';
+    const GIST_SYNC_KEY = 'inspiration_lego_gist_sync_v1';
+    const GIST_FILENAME = 'inspiration-lego-data.json';
+
+    function getDefaultState() {
+      return {
+        categories: [
+          {
+            id: 'cat_relation',
+            name: '关系池（谁虐谁）',
+            colorIdx: 0,
+            items: [
+              '偏心父母 vs 懂事长女',
+              '吸血上司 vs 核心研发',
+              '偏心师尊 vs 大师姐',
+              '扶弟魔老公 vs 独生女妻子',
+              '末世队长哥哥 vs 治愈系妹妹',
+              '顶流影帝 vs 隐婚经纪人',
+              '冷血霸总 vs 替身秘书',
+              '重男轻女婆婆 vs 掌家儿媳',
+              '真千金 vs 绿茶假千金',
+              '负心状元郎 vs 糟糠之妻'
+            ]
+          },
+          {
+            id: 'cat_scene',
+            name: '高压场景池（在哪打脸）',
+            colorIdx: 1,
+            items: [
+              '高考考场外',
+              '公司年会',
+              '千万级竞标会',
+              '家族寿宴',
+              '宗门大比',
+              '丧尸围城避难所大门',
+              '千万观众直播间',
+              '急救室门口',
+              '婚礼现场',
+              '国际颁奖典礼',
+              '毕业答辩现场',
+              '除夕团圆饭'
+            ]
+          },
+          {
+            id: 'cat_chip',
+            name: '核心筹码池（拿什么打赌）',
+            colorIdx: 2,
+            items: [
+              '清北保送名额',
+              '核心算法代码',
+              '修炼百年护心鳞',
+              '婚前全款房产',
+              '唯一救生舱名额',
+              '退圈声明与公关黑料',
+              '救命血清',
+              '绝密建筑手稿',
+              '巨额拆迁款',
+              '父母遗物与股权书'
+            ]
+          },
+          {
+            id: 'cat_emotion',
+            name: '情绪/反转池（爽点与解法）',
+            colorIdx: 3,
+            items: [
+              '当众羞辱 + 延迟打脸',
+              '发疯掀桌 + 反向收割',
+              '彻底死心 + 销声匿迹',
+              '假意顺从 + 掏空家底',
+              '反手与情敌结盟',
+              '弹幕剧透 + 强行改命',
+              '去父留子 + 送渣男进局子',
+              '换赛道登顶 + 追妻火葬场'
+            ]
+          }
+        ],
+        drawn: {
+          'cat_relation': { text: '吸血上司 vs 核心研发', locked: false },
+          'cat_scene': { text: '公司年会', locked: false },
+          'cat_chip': { text: '核心算法代码', locked: false },
+          'cat_emotion': { text: '当众羞辱 + 延迟打脸', locked: false }
+        },
+        favorites: [
+          {
+            id: 'fav_demo_1',
+            createdAt: formatTime(new Date()),
+            combo: [
+              { catName: '关系池（谁虐谁）', colorIdx: 0, text: '吸血上司 vs 核心研发' },
+              { catName: '高压场景池（在哪打脸）', colorIdx: 1, text: '公司年会' },
+              { catName: '核心筹码池（拿什么打赌）', colorIdx: 2, text: '核心算法代码' },
+              { catName: '情绪/反转池（爽点与解法）', colorIdx: 3, text: '当众羞辱 + 延迟打脸' }
+            ],
+            note: '示例速记：年会上老板为了捧关系户实习生，当众把女主熬了三年的核心算法署上实习生的名，还拿辞退协议打赌五万块，赌女主背着房贷绝不敢签字。女主一声不吭签字离职，顺手收回了个人专利授权，三天后竞标会老板系统全线崩盘，女主作为甲方首席顾问坐在了评委席。'
+          }
+        ],
+        favoritesExpanded: true
+      };
+    }
+
+    /* ==========================================================================
+       2. 状态管理与本地自动保存
+       ========================================================================== */
+    let appState = loadState();
+    let syncConfig = loadSyncConfig();
+    let searchQuery = '';
+    let batchModeMap = {}; // 记录每个分类是否处于批量录入模式
+    let isRolling = false;
+    let resetConfirmStep = false;
+    let saveTimer = null;
+    let autoPushTimer = null;
+    let isSyncing = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('读取本地存储失败，使用默认数据:', e);
+      }
+      return getDefaultState();
+    }
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(GIST_SYNC_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return {
+              token: parsed.token || '',
+              gistId: parsed.gistId || '',
+              autoSync: !!parsed.autoSync,
+              lastSyncAt: parsed.lastSyncAt || '',
+              lastStatus: parsed.lastStatus || ''
+            };
+          }
+        }
+      } catch (e) {
+        console.error('读取同步配置失败:', e);
+      }
+      return { token: '', gistId: '', autoSync: false, lastSyncAt: '', lastStatus: '' };
+    }
+
+    function saveSyncConfig() {
+      try {
+        localStorage.setItem(GIST_SYNC_KEY, JSON.stringify(syncConfig));
+      } catch (e) {
+        console.error('保存同步配置失败:', e);
+      }
+    }
+
+    function saveState(skipAutoPush = false) {
+      const statusEl = document.getElementById('saveStatus');
+      statusEl.textContent = '保存中...';
+      statusEl.classList.add('saving');
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('本地存储空间不足，请及时导出 JSON 备份');
+      }
+
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        statusEl.textContent = '✓ 已自动保存';
+        statusEl.classList.remove('saving');
+      }, 350);
+
+      if (!skipAutoPush && syncConfig.autoSync && syncConfig.token) {
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => {
+          pushToGist(true);
+        }, 2000);
+      }
+    }
+
+    function formatTime(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      const hh = String(date.getHours()).padStart(2, '0');
+      const mm = String(date.getMinutes()).padStart(2, '0');
+      return `${y}-${m}-${d} ${hh}:${mm}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* ==========================================================================
+       3. 渲染函数：抽取台 / 素材库 / 收藏夹
+       ========================================================================== */
+    function renderAll() {
+      renderSlotStage();
+      renderLibrary();
+      renderFavorites();
+    }
+
+    // 3.1 渲染随机灵感抽取台
+    function renderSlotStage() {
+      const grid = document.getElementById('slotGrid');
+      grid.innerHTML = '';
+
+      appState.categories.forEach(cat => {
+        const color = MORANDI_PALETTE[cat.colorIdx % MORANDI_PALETTE.length];
+        if (!appState.drawn[cat.id]) {
+          appState.drawn[cat.id] = {
+            text: cat.items.length > 0 ? cat.items[0] : '',
+            locked: false
+          };
+        }
+        const slot = appState.drawn[cat.id];
+
+        const card = document.createElement('div');
+        card.className = `slot-card ${slot.locked ? 'locked' : ''}`;
+        card.dataset.catId = cat.id;
+
+        card.innerHTML = `
+          <div class="slot-card-top">
+            <div class="slot-cat-label" title="${escapeHtml(cat.name)}">
+              <span class="color-dot" style="background:${color.dot}"></span>
+              <span>${escapeHtml(cat.name)}</span>
+            </div>
+            <button class="lock-btn" title="${slot.locked ? '点击解锁' : '点击锁定'}">
+              ${slot.locked ? '🔒 已锁定' : '🔓'}
+            </button>
+          </div>
+          <div class="slot-value ${slot.text ? '' : 'empty'}" id="slot-val-${cat.id}">
+            ${slot.text ? escapeHtml(slot.text) : '（该分类暂无素材）'}
+          </div>
+          <div class="slot-hint">点击卡片单独换一个</div>
+        `;
+
+        // 锁定/解锁点击
+        const lockBtn = card.querySelector('.lock-btn');
+        lockBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          slot.locked = !slot.locked;
+          saveState();
+          renderSlotStage();
+        });
+
+        // 点击卡片单独抽取
+        card.addEventListener('click', () => {
+          if (slot.locked || isRolling) return;
+          if (cat.items.length === 0) {
+            showToast(`「${cat.name}」还没有素材，先去下方录入吧`);
+            return;
+          }
+          rollCategories([cat.id]);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 3.2 渲染素材乐高库
+    function renderLibrary() {
+      const grid = document.getElementById('libraryGrid');
+      grid.innerHTML = '';
+
+      let totalItems = 0;
+      const queryLower = searchQuery.trim().toLowerCase();
+
+      appState.categories.forEach(cat => {
+        totalItems += cat.items.length;
+        const color = MORANDI_PALETTE[cat.colorIdx % MORANDI_PALETTE.length];
+        const isBatch = !!batchModeMap[cat.id];
+
+        // 过滤搜索
+        const filteredItems = queryLower
+          ? cat.items.filter(item => item.toLowerCase().includes(queryLower))
+          : cat.items;
+
+        const col = document.createElement('div');
+        col.className = 'cat-column';
+
+        // 构造词条列表 HTML
+        let itemsHtml = '';
+        if (filteredItems.length === 0) {
+          itemsHtml = `<div class="item-empty">${queryLower ? '无匹配词条' : '暂无素材，在上方输入录入'}</div>`;
+        } else {
+          itemsHtml = filteredItems.map(item => {
+            const displayHtml = highlightMatch(item, queryLower);
+            const encodedItem = encodeURIComponent(item);
+            return `
+              <div class="item-row">
+                <span class="item-text">${displayHtml}</span>
+                <div class="item-actions">
+                  <button class="icon-btn" title="送入上方抽取台" onclick="sendToSlot('${cat.id}', decodeURIComponent('${encodedItem}'))">↑</button>
+                  <button class="icon-btn danger" title="删除词条" onclick="deleteItem('${cat.id}', decodeURIComponent('${encodedItem}'))">×</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        col.innerHTML = `
+          <div class="cat-header">
+            <div class="cat-title-wrap">
+              <span class="cat-badge" style="background:${color.bg}" title="${escapeHtml(cat.name)}">
+                <span class="color-dot" style="background:${color.dot}"></span>
+                ${escapeHtml(cat.name)}
+              </span>
+              <span class="cat-count">${cat.items.length}</span>
+            </div>
+            <div class="cat-tools">
+              <button class="icon-btn" title="编辑分类名称" onclick="promptRenameCategory('${cat.id}')">✎</button>
+              <button class="icon-btn danger" title="删除分类" onclick="confirmDeleteCategory('${cat.id}')">🗑</button>
+            </div>
+          </div>
+
+          <div class="input-area">
+            ${isBatch ? `
+              <textarea id="input-${cat.id}" class="cat-textarea" placeholder="粘贴多行素材，每行一条，自动查重去重..."></textarea>
+              <div class="input-meta">
+                <button class="mode-toggle" onclick="toggleBatchMode('${cat.id}')">← 切换单条录入</button>
+                <button class="btn-notion" style="padding: 4px 10px; font-size: 12px;" onclick="submitBatchInput('${cat.id}')">批量录入</button>
+              </div>
+            ` : `
+              <div class="input-row">
+                <input type="text" id="input-${cat.id}" class="cat-input" placeholder="输入新素材，回车录入..." autocomplete="off">
+                <button class="btn-notion" style="padding: 6px 10px;" onclick="submitSingleInput('${cat.id}')">＋</button>
+              </div>
+              <div id="alert-${cat.id}" class="dup-alert"></div>
+              <div class="input-meta">
+                <span>回车直接录入 · 自动查重</span>
+                <button class="mode-toggle" onclick="toggleBatchMode('${cat.id}')">批量粘贴 ▤</button>
+              </div>
+            `}
+          </div>
+
+          <div class="item-list">
+            ${itemsHtml}
+          </div>
+        `;
+
+        grid.appendChild(col);
+
+        // 绑定单条输入框的实时查重与回车事件
+        if (!isBatch) {
+          const inputEl = document.getElementById(`input-${cat.id}`);
+          inputEl.addEventListener('input', () => checkDuplicateLive(cat.id, inputEl.value));
+          inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              submitSingleInput(cat.id);
+            }
+          });
+        }
+      });
+
+      document.getElementById('totalCountText').textContent = `共 ${totalItems} 条素材`;
+    }
+
+    function highlightMatch(text, queryLower) {
+      const safeText = escapeHtml(text);
+      if (!queryLower) return safeText;
+      const escapedQuery = escapeHtml(queryLower).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safeText.replace(regex, '<mark>$1</mark>');
+    }
+
+    // 3.3 渲染灵感收藏夹
+    function renderFavorites() {
+      const listEl = document.getElementById('favList');
+      const countEl = document.getElementById('favCountText');
+      const toggleBtn = document.getElementById('toggleFavBtn');
+
+      countEl.textContent = `已存 ${appState.favorites.length} 个脑洞`;
+      toggleBtn.textContent = appState.favoritesExpanded ? '收起 ▴' : '展开 ▾';
+      listEl.classList.toggle('collapsed', !appState.favoritesExpanded);
+
+      if (appState.favorites.length === 0) {
+        listEl.innerHTML = `<div class="fav-empty">还没有收藏的灵感组合。点击上方「♡ 收藏当前组合」即可将绝妙脑洞存到这里。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      appState.favorites.forEach(fav => {
+        const card = document.createElement('div');
+        card.className = 'fav-card';
+
+        const tagsHtml = fav.combo.map((c, idx) => {
+          const color = MORANDI_PALETTE[c.colorIdx % MORANDI_PALETTE.length];
+          const sep = idx < fav.combo.length - 1 ? '<span class="fav-sep">×</span>' : '';
+          return `<span class="fav-tag" style="background:${color.bg}">${escapeHtml(c.text)}</span>${sep}`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="fav-top">
+            <div class="fav-tags">${tagsHtml}</div>
+            <div class="fav-meta-actions">
+              <span class="fav-time">${escapeHtml(fav.createdAt)}</span>
+              <button class="btn-notion" style="padding:4px 9px; font-size:12px;" onclick="copyFavorite('${fav.id}')">📋 复制</button>
+              <button class="icon-btn danger" title="删除收藏" onclick="deleteFavorite('${fav.id}')">🗑</button>
+            </div>
+          </div>
+          <div class="fav-note-wrap">
+            <span class="fav-note-icon">📝</span>
+            <textarea class="fav-note" placeholder="在这里速记一句话脑洞、开头钩子或反转思路（自动保存）...">${escapeHtml(fav.note || '')}</textarea>
+          </div>
+        `;
+
+        const textarea = card.querySelector('.fav-note');
+        autoResizeTextarea(textarea);
+        textarea.addEventListener('input', () => {
+          autoResizeTextarea(textarea);
+          fav.note = textarea.value;
+          saveState();
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.max(24, el.scrollHeight) + 'px';
+    }
+
+    /* ==========================================================================
+       4. 核心交互逻辑：随机抽取 / 查重录入 / 收藏夹操作
+       ========================================================================== */
+    function pickRandomItem(items, currentText) {
+      if (items.length === 0) return '';
+      if (items.length === 1) return items[0];
+      const candidates = items.filter(i => i !== currentText);
+      const pool = candidates.length > 0 ? candidates : items;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function rollCategories(catIds) {
+      if (isRolling) return;
+      const targetCats = appState.categories.filter(c => catIds.includes(c.id) && c.items.length > 0);
+      if (targetCats.length === 0) {
+        showToast('所有卡片均已锁定，或当前分类暂无素材');
+        return;
+      }
+
+      isRolling = true;
+      let ticks = 0;
+      const maxTicks = 7;
+
+      targetCats.forEach(cat => {
+        const el = document.getElementById(`slot-val-${cat.id}`);
+        if (el) el.classList.add('rolling');
+      });
+
+      const timer = setInterval(() => {
+        ticks++;
+        targetCats.forEach(cat => {
+          const el = document.getElementById(`slot-val-${cat.id}`);
+          if (el) {
+            const tempItem = cat.items[Math.floor(Math.random() * cat.items.length)];
+            el.textContent = tempItem;
+          }
+        });
+
+        if (ticks >= maxTicks) {
+          clearInterval(timer);
+          targetCats.forEach(cat => {
+            const currentText = appState.drawn[cat.id]?.text || '';
+            const finalText = pickRandomItem(cat.items, currentText);
+            appState.drawn[cat.id] = { text: finalText, locked: false };
+            const el = document.getElementById(`slot-val-${cat.id}`);
+            if (el) {
+              el.textContent = finalText;
+              el.classList.remove('rolling', 'empty');
+            }
+          });
+          isRolling = false;
+          saveState();
+        }
+      }, 45);
+    }
+
+    // 全部随机抽取
+    document.getElementById('drawAllBtn').addEventListener('click', () => {
+      const unlockedIds = appState.categories
+        .filter(c => !(appState.drawn[c.id] && appState.drawn[c.id].locked))
+        .map(c => c.id);
+      rollCategories(unlockedIds);
+    });
+
+    // 收藏当前组合
+    document.getElementById('favCurrentBtn').addEventListener('click', () => {
+      const combo = appState.categories
+        .map(cat => ({
+          catName: cat.name,
+          colorIdx: cat.colorIdx,
+          text: appState.drawn[cat.id]?.text || ''
+        }))
+        .filter(c => c.text);
+
+      if (combo.length === 0) {
+        showToast('当前抽取台为空，无法收藏');
+        return;
+      }
+
+      appState.favorites.unshift({
+        id: 'fav_' + Date.now(),
+        createdAt: formatTime(new Date()),
+        combo,
+        note: ''
+      });
+      appState.favoritesExpanded = true;
+      saveState();
+      renderFavorites();
+      showToast('已收藏到下方「灵感收藏夹」');
+    });
+
+    // 送入抽取台
+    window.sendToSlot = function(catId, text) {
+      if (!appState.drawn[catId]) {
+        appState.drawn[catId] = { text, locked: false };
+      } else {
+        appState.drawn[catId].text = text;
+      }
+      saveState();
+      renderSlotStage();
+      showToast(`已将「${text}」放入抽取台`);
+    };
+
+    // 智能查重检测（返回 { type: 'exact' | 'similar' | 'ok', match: string }）
+    function detectDuplicate(catId, rawText) {
+      const text = rawText.trim();
+      if (!text) return { type: 'empty' };
+      const lower = text.toLowerCase();
+
+      const currentCat = appState.categories.find(c => c.id === catId);
+      if (currentCat) {
+        // 1. 当前分类精确查重
+        const exact = currentCat.items.find(i => i.trim().toLowerCase() === lower);
+        if (exact) return { type: 'exact', match: exact, scope: '当前分类' };
+      }
+
+      // 2. 全库精确查重或相似词检测（包含关系，长度>=2）
+      if (text.length >= 2) {
+        for (const cat of appState.categories) {
+          for (const item of cat.items) {
+            const itemLower = item.trim().toLowerCase();
+            if (itemLower === lower) {
+              return { type: 'exact', match: item, scope: cat.name };
+            }
+            if (itemLower.includes(lower) || lower.includes(itemLower)) {
+              return { type: 'similar', match: item, scope: cat.id === catId ? '当前分类' : cat.name };
+            }
+          }
+        }
+      }
+      return { type: 'ok' };
+    }
+
+    function checkDuplicateLive(catId, val) {
+      const alertEl = document.getElementById(`alert-${catId}`);
+      if (!alertEl) return;
+      const res = detectDuplicate(catId, val);
+
+      if (res.type === 'exact') {
+        alertEl.className = 'dup-alert error';
+        alertEl.textContent = `✕ 已存在完全相同词条：「${res.match}」（${res.scope}）`;
+      } else if (res.type === 'similar') {
+        alertEl.className = 'dup-alert warn';
+        alertEl.textContent = `⚠ 发现相似词：「${res.match}」（可继续回车强制录入）`;
+      } else {
+        alertEl.className = 'dup-alert';
+        alertEl.textContent = '';
+      }
+    }
+
+    // 单条录入
+    window.submitSingleInput = function(catId) {
+      const inputEl = document.getElementById(`input-${catId}`);
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const res = detectDuplicate(catId, text);
+      if (res.type === 'exact') {
+        showToast(`词条「${text}」已存在，已拦截重复录入`);
+        return;
+      }
+
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      cat.items.unshift(text);
+      if (!appState.drawn[catId]?.text) {
+        appState.drawn[catId] = { text, locked: false };
+      }
+      saveState();
+      renderAll();
+
+      // 重新聚焦输入框方便连续录入
+      const nextInput = document.getElementById(`input-${catId}`);
+      if (nextInput) nextInput.focus();
+      showToast(`已录入「${text}」`);
+    };
+
+    // 切换批量模式
+    window.toggleBatchMode = function(catId) {
+      batchModeMap[catId] = !batchModeMap[catId];
+      renderLibrary();
+      const el = document.getElementById(`input-${catId}`);
+      if (el) el.focus();
+    };
+
+    // 批量录入
+    window.submitBatchInput = function(catId) {
+      const textarea = document.getElementById(`input-${catId}`);
+      if (!textarea) return;
+      const lines = textarea.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast('请先粘贴需要录入的素材内容');
+        return;
+      }
+
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      let added = 0;
+      let skipped = 0;
+
+      lines.forEach(line => {
+        const res = detectDuplicate(catId, line);
+        if (res.type === 'exact') {
+          skipped++;
+        } else {
+          cat.items.unshift(line);
+          added++;
+        }
+      });
+
+      if (added > 0 && !appState.drawn[catId]?.text) {
+        appState.drawn[catId] = { text: cat.items[0], locked: false };
+      }
+
+      batchModeMap[catId] = false;
+      saveState();
+      renderAll();
+      showToast(`成功录入 ${added} 条${skipped > 0 ? `，自动跳过 ${skipped} 条重复` : ''}`);
+    };
+
+    // 删除词条
+    window.deleteItem = function(catId, text) {
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      cat.items = cat.items.filter(i => i !== text);
+      if (appState.drawn[catId]?.text === text) {
+        appState.drawn[catId].text = cat.items[0] || '';
+      }
+      saveState();
+      renderAll();
+    };
+
+    // 复制收藏文案
+    window.copyFavorite = function(favId) {
+      const fav = appState.favorites.find(f => f.id === favId);
+      if (!fav) return;
+      const comboStr = fav.combo.map(c => `[${c.text}]`).join(' × ');
+      const fullText = fav.note ? `${comboStr}\n脑洞速记：${fav.note}` : comboStr;
+      copyToClipboard(fullText, '已复制灵感文案到剪贴板');
+    };
+
+    // 删除收藏
+    window.deleteFavorite = function(favId) {
+      appState.favorites = appState.favorites.filter(f => f.id !== favId);
+      saveState();
+      renderFavorites();
+      showToast('已删除该条收藏');
+    };
+
+    // 展开/收起收藏夹
+    document.getElementById('toggleFavBtn').addEventListener('click', () => {
+      appState.favoritesExpanded = !appState.favoritesExpanded;
+      saveState();
+      renderFavorites();
+    });
+
+    /* ==========================================================================
+       5. 分类管理（新建 / 重命名 / 删除）与自定义模态框
+       ========================================================================== */
+    let dialogCallback = null;
+
+    function openDialog({ title, message, showInput = false, defaultValue = '', confirmText = '确定', onConfirm }) {
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message || '';
+      const inputEl = document.getElementById('dialogInput');
+      inputEl.style.display = showInput ? 'block' : 'none';
+      inputEl.value = defaultValue;
+      document.getElementById('dialogConfirmBtn').textContent = confirmText;
+      dialogCallback = onConfirm;
+      openModal('dialogModal');
+      if (showInput) {
+        setTimeout(() => inputEl.focus(), 50);
+      }
+    }
+
+    document.getElementById('dialogConfirmBtn').addEventListener('click', () => {
+      if (dialogCallback) {
+        const val = document.getElementById('dialogInput').value.trim();
+        dialogCallback(val);
+      }
+      closeModal('dialogModal');
+    });
+
+    document.getElementById('dialogInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('dialogConfirmBtn').click();
+      }
+    });
+
+    // 新建分类
+    document.getElementById('addCatBtn').addEventListener('click', () => {
+      openDialog({
+        title: '新建素材分类',
+        message: '为你的新乐高池起个名字（例如：金手指池、反派人设池）',
+        showInput: true,
+        confirmText: '创建',
+        onConfirm: (name) => {
+          if (!name) return;
+          const newId = 'cat_' + Date.now();
+          const colorIdx = appState.categories.length % MORANDI_PALETTE.length;
+          appState.categories.push({ id: newId, name, colorIdx, items: [] });
+          appState.drawn[newId] = { text: '', locked: false };
+          saveState();
+          renderAll();
+          showToast(`已创建分类「${name}」`);
+        }
+      });
+    });
+
+    // 重命名分类
+    window.promptRenameCategory = function(catId) {
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      openDialog({
+        title: '编辑分类名称',
+        showInput: true,
+        defaultValue: cat.name,
+        confirmText: '保存',
+        onConfirm: (name) => {
+          if (!name) return;
+          cat.name = name;
+          saveState();
+          renderAll();
+          showToast('分类名称已更新');
+        }
+      });
+    };
+
+    // 删除分类
+    window.confirmDeleteCategory = function(catId) {
+      if (appState.categories.length <= 1) {
+        showToast('至少需要保留 1 个素材分类');
+        return;
+      }
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      openDialog({
+        title: '确认删除分类',
+        message: `确定要删除「${cat.name}」及其包含的 ${cat.items.length} 条素材吗？此操作无法撤销。`,
+        showInput: false,
+        confirmText: '确认删除',
+        onConfirm: () => {
+          appState.categories = appState.categories.filter(c => c.id !== catId);
+          delete appState.drawn[catId];
+          saveState();
+          renderAll();
+          showToast(`已删除分类「${cat.name}」`);
+        }
+      });
+    };
+
+    /* ==========================================================================
+       6. 全局搜索 / 导出备份 / 工具函数
+       ========================================================================== */
+    const searchInput = document.getElementById('globalSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+      renderLibrary();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.style.display = 'none';
+      renderLibrary();
+      searchInput.focus();
+    });
+
+    // 模态框控制
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'backupModal') resetResetButton();
+    };
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    document.getElementById('openBackupBtn').addEventListener('click', () => openModal('backupModal'));
+
+    // 导出 JSON
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `灵感乐高素材库备份_${formatTime(new Date()).slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON 备份文件已开始下载');
+    });
+
+    // 导入 JSON
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      document.getElementById('importFileInput').click();
+    });
+
+    document.getElementById('importFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.categories) || parsed.categories.length === 0) {
+            throw new Error('格式不正确');
+          }
+          appState = parsed;
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+          showToast('备份数据已成功恢复');
+        } catch (err) {
+          showToast('导入失败：请选择有效的灵感乐高 JSON 备份文件');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // 一键复制 Markdown 表格
+    document.getElementById('copyMdBtn').addEventListener('click', () => {
+      const maxRows = Math.max(...appState.categories.map(c => c.items.length), 0);
+      const headers = appState.categories.map(c => c.name);
+      let md = `| ${headers.join(' | ')} |\n`;
+      md += `| ${headers.map(() => '---').join(' | ')} |\n`;
+      for (let i = 0; i < maxRows; i++) {
+        const row = appState.categories.map(c => (c.items[i] || '').replace(/\|/g, '\\|'));
+        md += `| ${row.join(' | ')} |\n`;
+      }
+      copyToClipboard(md, '已复制 Markdown 表格，可直接粘贴到 Notion');
+      closeModal('backupModal');
+    });
+
+    // 恢复默认预置素材（二次点击确认）
+    function resetResetButton() {
+      resetConfirmStep = false;
+      document.getElementById('resetDefaultTitle').textContent = '恢复默认预置素材';
+      document.getElementById('resetDefaultDesc').textContent = '清空当前修改，重置为初始的 4 个爆款素材池';
+    }
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      if (!resetConfirmStep) {
+        resetConfirmStep = true;
+        document.getElementById('resetDefaultTitle').textContent = '⚠ 再次点击确认重置';
+        document.getElementById('resetDefaultDesc').textContent = '此操作将覆盖你当前的所有素材和收藏记录';
+      } else {
+        appState = getDefaultState();
+        saveState();
+        renderAll();
+        closeModal('backupModal');
+        showToast('已恢复默认预置素材库');
+      }
+    });
+
+    // 剪贴板复制工具（兼容离线与 iFrame 环境）
+    function copyToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('复制失败，请手动复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Toast 轻提示
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2200);
+    }
+
+    /* ==========================================================================
+       6.5 GitHub Gist 双向云同步模块
+       ========================================================================== */
+    function renderSyncModal() {
+      document.getElementById('gistTokenInput').value = syncConfig.token || '';
+      document.getElementById('gistIdInput').value = syncConfig.gistId || '';
+      document.getElementById('autoSyncCheckbox').checked = !!syncConfig.autoSync;
+      updateSyncStatusText();
+    }
+
+    function updateSyncStatusText(customMsg) {
+      const box = document.getElementById('syncStatusBox');
+      if (customMsg) {
+        box.textContent = customMsg;
+        return;
+      }
+      if (!syncConfig.token) {
+        box.textContent = '同步状态：尚未配置（Token 仅保存在当前设备本地，不会随数据导出）';
+      } else if (syncConfig.lastSyncAt) {
+        box.textContent = `同步状态：${syncConfig.lastStatus || '已同步'} · 上次同步时间 ${syncConfig.lastSyncAt}`;
+      } else {
+        box.textContent = '同步状态：已填写 Token，尚未执行云端同步';
+      }
+    }
+
+    function collectSyncInputs() {
+      syncConfig.token = document.getElementById('gistTokenInput').value.trim();
+      syncConfig.gistId = document.getElementById('gistIdInput').value.trim();
+      syncConfig.autoSync = document.getElementById('autoSyncCheckbox').checked;
+      saveSyncConfig();
+    }
+
+    async function pushToGist(isSilent = false) {
+      if (isSyncing) return;
+      if (!isSilent) collectSyncInputs();
+
+      if (!syncConfig.token) {
+        if (!isSilent) showToast('请先填写 GitHub Personal Access Token');
+        return;
+      }
+
+      isSyncing = true;
+      updateSyncStatusText('同步状态：正在推送到 GitHub Gist...');
+
+      const isCreate = !syncConfig.gistId;
+      const url = isCreate
+        ? 'https://api.github.com/gists'
+        : `https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`;
+
+      try {
+        const res = await fetch(url, {
+          method: isCreate ? 'POST' : 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${syncConfig.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            description: '灵感乐高 · 短篇素材库云同步备份',
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify(appState, null, 2)
+              }
+            }
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        if (isCreate && data.id) {
+          syncConfig.gistId = data.id;
+          document.getElementById('gistIdInput').value = data.id;
+        }
+        syncConfig.lastSyncAt = formatTime(new Date());
+        syncConfig.lastStatus = '已推送到云端';
+        saveSyncConfig();
+        updateSyncStatusText();
+
+        if (!isSilent) {
+          showToast(isCreate ? '已自动创建私密 Gist 并推送成功' : '已成功推送到云端');
+        }
+      } catch (err) {
+        console.error('推送到 Gist 失败:', err);
+        syncConfig.lastStatus = `推送失败（${err.message}）`;
+        saveSyncConfig();
+        updateSyncStatusText(`同步状态：推送失败（${err.message}），请检查 Token 权限或网络`);
+        if (!isSilent) {
+          showToast(`推送失败（${err.message}），请检查 Token 或网络`);
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function pullFromGist(isSilent = false) {
+      if (isSyncing) return;
+      if (!isSilent) collectSyncInputs();
+
+      if (!syncConfig.token || !syncConfig.gistId) {
+        if (!isSilent) showToast('请先填写 Token 和 Gist ID');
+        return;
+      }
+
+      isSyncing = true;
+      updateSyncStatusText('同步状态：正在从 GitHub Gist 拉取...');
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`, {
+          headers: {
+            'Authorization': `Bearer ${syncConfig.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const fileObj = data.files && data.files[GIST_FILENAME];
+        if (!fileObj || !fileObj.content) {
+          throw new Error(`未找到 ${GIST_FILENAME}`);
+        }
+
+        const parsed = JSON.parse(fileObj.content);
+        if (!parsed || !Array.isArray(parsed.categories) || parsed.categories.length === 0) {
+          throw new Error('云端数据格式不正确');
+        }
+
+        appState = parsed;
+        saveState(true); // 跳过自动推送避免循环
+        renderAll();
+
+        syncConfig.lastSyncAt = formatTime(new Date());
+        syncConfig.lastStatus = '已从云端拉取';
+        saveSyncConfig();
+        updateSyncStatusText();
+
+        if (!isSilent) {
+          showToast('已从云端拉取最新素材库');
+        }
+      } catch (err) {
+        console.error('从 Gist 拉取失败:', err);
+        syncConfig.lastStatus = `拉取失败（${err.message}）`;
+        saveSyncConfig();
+        updateSyncStatusText(`同步状态：拉取失败（${err.message}），请检查 Gist ID 或 Token`);
+        if (!isSilent) {
+          showToast(`拉取失败（${err.message}），请检查 Gist ID 或 Token`);
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    document.getElementById('openSyncBtn').addEventListener('click', () => {
+      renderSyncModal();
+      openModal('syncModal');
+    });
+
+    document.getElementById('gistTokenInput').addEventListener('blur', collectSyncInputs);
+    document.getElementById('gistIdInput').addEventListener('blur', collectSyncInputs);
+    document.getElementById('autoSyncCheckbox').addEventListener('change', () => {
+      collectSyncInputs();
+      showToast(syncConfig.autoSync ? '已开启自动双向同步' : '已关闭自动双向同步');
+    });
+    document.getElementById('pushGistBtn').addEventListener('click', () => pushToGist(false));
+    document.getElementById('pullGistBtn').addEventListener('click', () => pullFromGist(false));
+
+    /* ==========================================================================
+       7. 初始化
+       ========================================================================== */
+    window.onload = function() {
+      renderAll();
+      if (syncConfig.autoSync && syncConfig.token && syncConfig.gistId) {
+        pullFromGist(true);
+      }
+    };
+  </script>
+</body>
+</html>
