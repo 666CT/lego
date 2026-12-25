@@ -30,6 +30,9 @@
       --danger-bg: #FBE9E7;
       --danger-text: #C43E2F;
       --success-text: #448361;
+      --note-bg: #FDFBF5;
+      --note-border: #EAE3D2;
+      --note-dot: #C99A3B;
 
       --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -65,20 +68,33 @@
       transition: var(--transition);
     }
 
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
     input, textarea {
       font-family: inherit;
       color: var(--text-primary);
       outline: none;
     }
 
+    mark {
+      background: #FDECC8;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
     /* ==========================================================================
-       2. 顶部导航栏
+       2. 顶部导航栏与搜索反馈条
        ========================================================================== */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-light);
@@ -133,13 +149,13 @@
       gap: 10px;
       flex: 1;
       justify-content: flex-end;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .search-box {
       position: relative;
       flex: 1;
-      max-width: 260px;
+      max-width: 280px;
     }
 
     .search-box input {
@@ -184,6 +200,56 @@
       color: var(--text-primary);
     }
 
+    /* 搜索实时结果反馈条 */
+    .search-status-bar {
+      max-width: 1280px;
+      margin: 10px auto 0;
+      padding: 7px 12px;
+      background: var(--warn-bg);
+      border: 1px solid #EFE0B9;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--warn-text);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-status-bar.visible {
+      display: flex;
+    }
+
+    .search-jump-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .search-jump-btn {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #E5D4A6;
+      color: var(--text-primary);
+    }
+
+    .search-jump-btn:hover {
+      background: #FFFFFF;
+    }
+
+    .search-highlight-flash {
+      animation: searchFlash 1.2s ease;
+    }
+
+    @keyframes searchFlash {
+      0% { box-shadow: 0 0 0 3px rgba(201, 154, 59, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 154, 59, 0); }
+    }
+
     .btn-notion {
       display: inline-flex;
       align-items: center;
@@ -198,7 +264,7 @@
       white-space: nowrap;
     }
 
-    .btn-notion:hover {
+    .btn-notion:hover:not(:disabled) {
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
@@ -216,7 +282,7 @@
       font-weight: 500;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: #1A1917;
       transform: translateY(-1px);
     }
@@ -226,7 +292,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -235,7 +301,7 @@
       font-weight: 500;
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--bg-hover);
       border-color: var(--border-strong);
     }
@@ -246,18 +312,18 @@
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 28px 24px 0;
+      padding: 24px 24px 0;
     }
 
     .section {
-      margin-bottom: 44px;
+      margin-bottom: 42px;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 10px;
     }
@@ -281,13 +347,229 @@
     }
 
     /* ==========================================================================
-       4. 上半区：随机灵感抽取台
+       3.5 顶部：闪念随记小卡片框
+       ========================================================================== */
+    .quick-note-section {
+      margin-bottom: 28px;
+    }
+
+    .quick-note-card {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quick-note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-note-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .quick-note-count {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .quick-note-input-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--bg-main);
+      border: 1px solid var(--note-border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px 8px 12px;
+      transition: var(--transition);
+    }
+
+    .quick-note-input-wrap:focus-within {
+      border-color: #C9B996;
+      box-shadow: 0 0 0 2px rgba(201, 154, 59, 0.1);
+    }
+
+    .quick-note-textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-size: 13.5px;
+      line-height: 1.55;
+      min-height: 24px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .quick-note-submit {
+      padding: 6px 14px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .quick-note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-note-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .quick-note-item:hover {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+
+    .quick-note-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quick-note-text {
+      font-size: 13px;
+      color: var(--text-primary);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .quick-note-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .quick-note-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: var(--transition);
+    }
+
+    .quick-note-item:hover .quick-note-actions {
+      opacity: 1;
+    }
+
+    .quick-note-mini-btn {
+      font-size: 11.5px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .quick-note-mini-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .quick-note-mini-btn.danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .quick-note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-note-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+
+    /* ==========================================================================
+       4. 上半区：随机灵感抽取台与参与池勾选
        ========================================================================== */
     .slot-stage {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 20px 24px 24px;
+    }
+
+    .pool-selector {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .pool-selector-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .pool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .pool-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pool-chip.active {
+      color: var(--text-primary);
+      font-weight: 500;
+      border-color: var(--border-strong);
+    }
+
+    .pool-chip.inactive {
+      opacity: 0.52;
+      text-decoration: line-through;
+    }
+
+    .pool-chip.quick-note-chip.active {
+      background: var(--note-bg);
+      border-color: #D9C8A2;
+      color: #6E4F15;
     }
 
     .slot-grid {
@@ -321,6 +603,16 @@
       border-color: #B9B6AE;
       background: #FAF9F6;
       cursor: default;
+    }
+
+    .slot-card.quick-note-slot {
+      background: var(--note-bg);
+      border-color: var(--note-border);
+    }
+
+    .slot-card.quick-note-slot:hover {
+      border-color: #CBB991;
+      background: #FCF9F0;
     }
 
     .slot-card-top {
@@ -374,7 +666,7 @@
 
     .slot-value {
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-primary);
       text-align: center;
@@ -408,11 +700,21 @@
       opacity: 1;
     }
 
+    .slot-empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
     .slot-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -629,13 +931,6 @@
       color: var(--text-primary);
     }
 
-    .item-text mark {
-      background: #FDECC8;
-      color: inherit;
-      padding: 0 2px;
-      border-radius: 2px;
-    }
-
     .item-actions {
       display: flex;
       align-items: center;
@@ -727,13 +1022,15 @@
     .fav-meta-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .fav-time {
       font-size: 11px;
       color: var(--text-muted);
+      margin-right: 2px;
     }
 
     .fav-note-wrap {
@@ -767,6 +1064,14 @@
       line-height: 1.6;
       min-height: 24px;
       overflow: hidden;
+    }
+
+    .fav-note-match-preview {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--warn-bg);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
     }
 
     .fav-empty {
@@ -874,7 +1179,27 @@
       margin-top: 18px;
     }
 
-    /* 云同步表单样式（复用 Notion 变量） */
+    .promote-preview {
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      max-height: 90px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .promote-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    /* 云同步表单样式 */
     .sync-field {
       display: flex;
       flex-direction: column;
@@ -944,6 +1269,9 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
       animation: toastIn 0.2s ease;
       white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     @keyframes toastIn {
@@ -956,13 +1284,15 @@
        ========================================================================== */
     @media (max-width: 640px) {
       .navbar { padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
-      .container { padding: 20px 16px 0; }
+      .container { padding: 18px 16px 0; }
+      .quick-note-card { padding: 14px 14px; }
       .slot-stage { padding: 16px; }
       .slot-grid { grid-template-columns: 1fr; }
       .library-grid { grid-template-columns: 1fr; }
       .nav-actions { max-width: 100%; width: 100%; flex-wrap: wrap; }
       .search-box { max-width: 100%; flex-basis: 100%; }
       .item-actions { opacity: 1; }
+      .quick-note-actions { opacity: 1; }
       .sync-actions { grid-template-columns: 1fr; }
     }
   </style>
@@ -979,19 +1309,42 @@
       <div class="nav-actions">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="globalSearch" placeholder="搜索全库素材..." autocomplete="off">
+          <input type="text" id="globalSearch" placeholder="搜素材 / 随记 / 收藏（回车定位）" autocomplete="off">
           <button id="clearSearchBtn" class="search-clear" title="清空搜索">×</button>
         </div>
         <button class="btn-notion" id="openSyncBtn">☁️ 云同步</button>
         <button class="btn-notion" id="openBackupBtn">📦 导出 / 备份</button>
       </div>
     </div>
+    <!-- 搜索实时反馈条 -->
+    <div id="searchStatusBar" class="search-status-bar">
+      <span id="searchStatusText"></span>
+      <div id="searchJumpLinks" class="search-jump-links"></div>
+    </div>
   </header>
 
   <main class="container">
 
+    <!-- 顶部新增：闪念随记小卡片框 -->
+    <section id="quickNoteSection" class="quick-note-section">
+      <div class="quick-note-card">
+        <div class="quick-note-top">
+          <div class="quick-note-title">
+            💡 闪念随记
+            <span id="quickNoteCountText" class="quick-note-count">已记 0 条意外想法</span>
+          </div>
+          <button id="toggleQuickNoteListBtn" class="fav-header-btn" style="padding:3px 8px; font-size:12px; display:none;">展开全部 ▾</button>
+        </div>
+        <div class="quick-note-input-wrap">
+          <textarea id="quickNoteInput" class="quick-note-textarea" rows="1" placeholder="突然冒出的脑洞、反转桥段、台词金句… 回车直接存（Shift+Enter 换行）"></textarea>
+          <button id="addQuickNoteBtn" class="btn-primary quick-note-submit">记下来</button>
+        </div>
+        <div id="quickNoteList" class="quick-note-list"></div>
+      </div>
+    </section>
+
     <!-- 上半区：随机灵感抽取台 -->
-    <section class="section">
+    <section id="slotSection" class="section">
       <div class="section-header">
         <h2 class="section-title">
           ✨ 随机灵感抽取台
@@ -999,16 +1352,22 @@
         </h2>
       </div>
       <div class="slot-stage">
+        <!-- 参与抽取池自由勾选栏 -->
+        <div id="poolSelector" class="pool-selector"></div>
+        <!-- 抽取卡片网格 -->
         <div id="slotGrid" class="slot-grid"></div>
+        <!-- 操作按钮栏 -->
         <div class="slot-actions">
           <button id="drawAllBtn" class="btn-primary">🎲 随机抽取组合</button>
+          <button id="undoDrawBtn" class="btn-secondary" disabled title="回退到上一次抽取结果">↶ 上一组</button>
           <button id="favCurrentBtn" class="btn-secondary">♡ 收藏当前组合</button>
+          <button id="copyPromptCurrentBtn" class="btn-secondary" title="将当前组合生成 AI 短篇大纲提示词">🤖 复制 AI 提示词</button>
         </div>
       </div>
     </section>
 
     <!-- 中间区：素材乐高库 -->
-    <section class="section">
+    <section id="librarySection" class="section">
       <div class="section-header">
         <h2 class="section-title">
           🧱 素材乐高库
@@ -1020,7 +1379,7 @@
     </section>
 
     <!-- 下半区：灵感收藏夹 -->
-    <section class="section">
+    <section id="favSection" class="section">
       <div class="section-header">
         <h2 class="section-title">
           🗂️ 灵感收藏夹
@@ -1044,14 +1403,14 @@
         <button class="modal-action-item" id="exportJsonBtn">
           <div class="modal-action-info">
             <strong>导出 JSON 备份文件</strong>
-            <span>下载全部素材、分类与灵感速记，防丢或跨设备迁移</span>
+            <span>下载全部素材、闪念随记、分类与收藏，防丢或跨设备迁移</span>
           </div>
           <span>↓</span>
         </button>
         <button class="modal-action-item" id="importJsonBtn">
           <div class="modal-action-info">
             <strong>导入 JSON 恢复数据</strong>
-            <span>从本地备份文件恢复（将覆盖当前数据）</span>
+            <span>从本地备份文件恢复（将覆盖当前数据，兼容旧版备份）</span>
           </div>
           <span>↑</span>
         </button>
@@ -1105,7 +1464,26 @@
     </div>
   </div>
 
-  <!-- 通用输入/确认模态框（替代 alert/confirm/prompt） -->
+  <!-- 随记转正归类模态框 -->
+  <div id="promoteModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">↗ 归类到素材乐高库</h3>
+        <button class="icon-btn" onclick="closeModal('promoteModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="promotePreview" class="promote-preview"></div>
+        <label class="sync-checkbox-row" for="removeAfterPromoteCheckbox">
+          <input type="checkbox" id="removeAfterPromoteCheckbox" checked>
+          <span>归类成功后，从顶部闪念随记中移除该条</span>
+        </label>
+        <div style="font-size:12px; color:var(--text-secondary);">选择要归入的目标素材池：</div>
+        <div id="promoteCatList" class="promote-cat-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用输入/确认模态框 -->
   <div id="dialogModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1138,6 +1516,7 @@
       { bg: '#F4F0F7', dot: '#8E6BA8' }  // 浅丁香紫
     ];
 
+    const QUICK_NOTE_SLOT_ID = '__quick_note__';
     const STORAGE_KEY = 'inspiration_lego_short_story_v1';
     const GIST_SYNC_KEY = 'inspiration_lego_gist_sync_v1';
     const GIST_FILENAME = 'inspiration-lego-data.json';
@@ -1220,6 +1599,10 @@
           'cat_chip': { text: '核心算法代码', locked: false },
           'cat_emotion': { text: '当众羞辱 + 延迟打脸', locked: false }
         },
+        quickNotes: [],
+        drawnQuickNote: { text: '', locked: false },
+        includeQuickNotesInDraw: true,
+        disabledPoolIds: [],
         favorites: [
           {
             id: 'fav_demo_1',
@@ -1237,13 +1620,48 @@
       };
     }
 
+    // 向下兼容归一化（确保旧版云端/本地数据无缝升级）
+    function normalizeState(state) {
+      const base = getDefaultState();
+      if (!state || typeof state !== 'object' || !Array.isArray(state.categories) || state.categories.length === 0) {
+        return base;
+      }
+      if (!state.drawn || typeof state.drawn !== 'object') state.drawn = {};
+      if (!Array.isArray(state.favorites)) state.favorites = [];
+      if (typeof state.favoritesExpanded !== 'boolean') state.favoritesExpanded = true;
+      if (!Array.isArray(state.quickNotes)) state.quickNotes = [];
+      if (!state.drawnQuickNote || typeof state.drawnQuickNote !== 'object') {
+        state.drawnQuickNote = {
+          text: state.quickNotes.length > 0 ? state.quickNotes[0].text : '',
+          locked: false
+        };
+      }
+      if (typeof state.includeQuickNotesInDraw !== 'boolean') {
+        state.includeQuickNotesInDraw = true;
+      }
+      if (!Array.isArray(state.disabledPoolIds)) {
+        state.disabledPoolIds = [];
+      }
+      state.categories.forEach(cat => {
+        if (!Array.isArray(cat.items)) cat.items = [];
+        if (!state.drawn[cat.id]) {
+          state.drawn[cat.id] = { text: cat.items[0] || '', locked: false };
+        }
+      });
+      return state;
+    }
+
     /* ==========================================================================
        2. 状态管理与本地自动保存
        ========================================================================== */
     let appState = loadState();
     let syncConfig = loadSyncConfig();
     let searchQuery = '';
-    let batchModeMap = {}; // 记录每个分类是否处于批量录入模式
+    let isComposingSearch = false;
+    let quickNotesExpanded = false;
+    let batchModeMap = {};
+    let drawHistory = []; // 最近 15 次抽取历史回溯
+    let promotingNoteId = null;
     let isRolling = false;
     let resetConfirmStep = false;
     let saveTimer = null;
@@ -1254,10 +1672,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-            return parsed;
-          }
+          return normalizeState(JSON.parse(raw));
         }
       } catch (e) {
         console.error('读取本地存储失败，使用默认数据:', e);
@@ -1337,21 +1752,129 @@
         .replace(/'/g, '&#039;');
     }
 
+    function highlightMatch(text, queryLower) {
+      const safeText = escapeHtml(text);
+      if (!queryLower) return safeText;
+      const escapedQuery = escapeHtml(queryLower).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safeText.replace(regex, '<mark>$1</mark>');
+    }
+
     /* ==========================================================================
-       3. 渲染函数：抽取台 / 素材库 / 收藏夹
+       3. 渲染函数：闪念随记 / 抽取台 / 素材库 / 收藏夹 / 搜索状态
        ========================================================================== */
     function renderAll() {
+      renderQuickNotes();
       renderSlotStage();
       renderLibrary();
       renderFavorites();
+      updateSearchStatusBar();
+      updateUndoButton();
     }
 
-    // 3.1 渲染随机灵感抽取台
+    // 3.0 渲染顶部闪念随记
+    function renderQuickNotes() {
+      const listEl = document.getElementById('quickNoteList');
+      const countEl = document.getElementById('quickNoteCountText');
+      const toggleBtn = document.getElementById('toggleQuickNoteListBtn');
+      const queryLower = searchQuery.trim().toLowerCase();
+
+      const allNotes = appState.quickNotes || [];
+      countEl.textContent = `已记 ${allNotes.length} 条意外想法`;
+
+      const filteredNotes = queryLower
+        ? allNotes.filter(n => n.text.toLowerCase().includes(queryLower))
+        : allNotes;
+
+      if (allNotes.length === 0) {
+        toggleBtn.style.display = 'none';
+        listEl.innerHTML = `<div class="quick-note-empty">随时写下灵光一闪的桥段、台词或反转，既可加入下方抽取台随机碰撞，也可随时归类转正进素材池。</div>`;
+        return;
+      }
+
+      if (queryLower && filteredNotes.length === 0) {
+        toggleBtn.style.display = 'none';
+        listEl.innerHTML = `<div class="quick-note-empty">闪念随记中无匹配内容</div>`;
+        return;
+      }
+
+      const showAll = quickNotesExpanded || !!queryLower;
+      const visibleNotes = showAll ? filteredNotes : filteredNotes.slice(0, 3);
+
+      if (!queryLower && filteredNotes.length > 3) {
+        toggleBtn.style.display = 'inline-flex';
+        toggleBtn.textContent = quickNotesExpanded ? '收起 ▴' : `展开全部 (${filteredNotes.length}) ▾`;
+      } else {
+        toggleBtn.style.display = 'none';
+      }
+
+      listEl.innerHTML = visibleNotes.map(note => {
+        const displayHtml = highlightMatch(note.text, queryLower);
+        return `
+          <div class="quick-note-item" data-note-id="${note.id}">
+            <div class="quick-note-item-main">
+              <div class="quick-note-text">${displayHtml}</div>
+              <div class="quick-note-time">${escapeHtml(note.createdAt)}</div>
+            </div>
+            <div class="quick-note-actions">
+              <button class="quick-note-mini-btn" title="送入下方抽取台" onclick="sendQuickNoteToSlot('${note.id}')">↑ 抽取台</button>
+              <button class="quick-note-mini-btn" title="归类转正到正式素材池" onclick="openPromoteModal('${note.id}')">↗ 归类</button>
+              <button class="quick-note-mini-btn danger" title="删除随记" onclick="deleteQuickNote('${note.id}')">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3.1 渲染随机灵感抽取台（含参与池勾选栏 + 随记卡片）
     function renderSlotStage() {
+      const selectorEl = document.getElementById('poolSelector');
       const grid = document.getElementById('slotGrid');
+      selectorEl.innerHTML = '<span class="pool-selector-label">参与抽取：</span>';
       grid.innerHTML = '';
 
+      // 渲染各分类勾选胶囊
       appState.categories.forEach(cat => {
+        const color = MORANDI_PALETTE[cat.colorIdx % MORANDI_PALETTE.length];
+        const isEnabled = !appState.disabledPoolIds.includes(cat.id);
+        const chip = document.createElement('button');
+        chip.className = `pool-chip ${isEnabled ? 'active' : 'inactive'}`;
+        if (isEnabled) chip.style.background = color.bg;
+        chip.innerHTML = `<span class="color-dot" style="background:${color.dot}"></span><span>${escapeHtml(cat.name)}</span>`;
+        chip.title = isEnabled ? '点击临时移出本次抽取' : '点击重新加入抽取';
+        chip.addEventListener('click', () => {
+          if (isEnabled) {
+            appState.disabledPoolIds.push(cat.id);
+          } else {
+            appState.disabledPoolIds = appState.disabledPoolIds.filter(id => id !== cat.id);
+          }
+          saveState();
+          renderSlotStage();
+        });
+        selectorEl.appendChild(chip);
+      });
+
+      // 渲染“混入我的灵感随记”胶囊
+      const qnChip = document.createElement('button');
+      const qnActive = !!appState.includeQuickNotesInDraw;
+      qnChip.className = `pool-chip quick-note-chip ${qnActive ? 'active' : 'inactive'}`;
+      qnChip.innerHTML = `<span>💡 混入我的灵感随记 (${appState.quickNotes.length})</span>`;
+      qnChip.title = qnActive ? '点击关闭随记抽取' : '点击在抽取台中混入你的闪念随记';
+      qnChip.addEventListener('click', () => {
+        appState.includeQuickNotesInDraw = !appState.includeQuickNotesInDraw;
+        if (appState.includeQuickNotesInDraw && !appState.drawnQuickNote.text && appState.quickNotes.length > 0) {
+          appState.drawnQuickNote.text = appState.quickNotes[0].text;
+        }
+        saveState();
+        renderSlotStage();
+      });
+      selectorEl.appendChild(qnChip);
+
+      // 渲染已开启的正式分类卡片
+      let renderedCount = 0;
+      appState.categories.forEach(cat => {
+        if (appState.disabledPoolIds.includes(cat.id)) return;
+        renderedCount++;
         const color = MORANDI_PALETTE[cat.colorIdx % MORANDI_PALETTE.length];
         if (!appState.drawn[cat.id]) {
           appState.drawn[cat.id] = {
@@ -1381,27 +1904,72 @@
           <div class="slot-hint">点击卡片单独换一个</div>
         `;
 
-        // 锁定/解锁点击
-        const lockBtn = card.querySelector('.lock-btn');
-        lockBtn.addEventListener('click', (e) => {
+        card.querySelector('.lock-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           slot.locked = !slot.locked;
           saveState();
           renderSlotStage();
         });
 
-        // 点击卡片单独抽取
         card.addEventListener('click', () => {
           if (slot.locked || isRolling) return;
           if (cat.items.length === 0) {
             showToast(`「${cat.name}」还没有素材，先去下方录入吧`);
             return;
           }
-          rollCategories([cat.id]);
+          rollSlots([cat.id]);
         });
 
         grid.appendChild(card);
       });
+
+      // 如果开启了随记抽取，渲染专属「💡 突发灵感」卡片
+      if (appState.includeQuickNotesInDraw) {
+        renderedCount++;
+        const qnSlot = appState.drawnQuickNote;
+        const card = document.createElement('div');
+        card.className = `slot-card quick-note-slot ${qnSlot.locked ? 'locked' : ''}`;
+        card.dataset.catId = QUICK_NOTE_SLOT_ID;
+
+        card.innerHTML = `
+          <div class="slot-card-top">
+            <div class="slot-cat-label" title="突发灵感（我的随记）">
+              <span class="color-dot" style="background:var(--note-dot)"></span>
+              <span>💡 突发灵感（我的随记）</span>
+            </div>
+            <button class="lock-btn" title="${qnSlot.locked ? '点击解锁' : '点击锁定'}">
+              ${qnSlot.locked ? '🔒 已锁定' : '🔓'}
+            </button>
+          </div>
+          <div class="slot-value ${qnSlot.text ? '' : 'empty'}" id="slot-val-${QUICK_NOTE_SLOT_ID}">
+            ${qnSlot.text ? escapeHtml(qnSlot.text) : '（暂无随记，在上方记录后即可随机抽取）'}
+          </div>
+          <div class="slot-hint">点击卡片从随记中换一条</div>
+        `;
+
+        card.querySelector('.lock-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          qnSlot.locked = !qnSlot.locked;
+          saveState();
+          renderSlotStage();
+        });
+
+        card.addEventListener('click', () => {
+          if (qnSlot.locked || isRolling) return;
+          if (appState.quickNotes.length === 0) {
+            showToast('还没有闪念随记，先在顶部小卡片记一条吧');
+            document.getElementById('quickNoteInput').focus();
+            return;
+          }
+          rollSlots([QUICK_NOTE_SLOT_ID]);
+        });
+
+        grid.appendChild(card);
+      }
+
+      if (renderedCount === 0) {
+        grid.innerHTML = `<div class="slot-empty-state">当前未勾选任何参与池，点击上方标签即可重新开启抽取。</div>`;
+      }
     }
 
     // 3.2 渲染素材乐高库
@@ -1417,15 +1985,14 @@
         const color = MORANDI_PALETTE[cat.colorIdx % MORANDI_PALETTE.length];
         const isBatch = !!batchModeMap[cat.id];
 
-        // 过滤搜索
         const filteredItems = queryLower
           ? cat.items.filter(item => item.toLowerCase().includes(queryLower))
           : cat.items;
 
         const col = document.createElement('div');
         col.className = 'cat-column';
+        col.dataset.catId = cat.id;
 
-        // 构造词条列表 HTML
         let itemsHtml = '';
         if (filteredItems.length === 0) {
           itemsHtml = `<div class="item-empty">${queryLower ? '无匹配词条' : '暂无素材，在上方输入录入'}</div>`;
@@ -1434,7 +2001,7 @@
             const displayHtml = highlightMatch(item, queryLower);
             const encodedItem = encodeURIComponent(item);
             return `
-              <div class="item-row">
+              <div class="item-row ${queryLower ? 'search-hit-item' : ''}">
                 <span class="item-text">${displayHtml}</span>
                 <div class="item-actions">
                   <button class="icon-btn" title="送入上方抽取台" onclick="sendToSlot('${cat.id}', decodeURIComponent('${encodedItem}'))">↑</button>
@@ -1452,7 +2019,7 @@
                 <span class="color-dot" style="background:${color.dot}"></span>
                 ${escapeHtml(cat.name)}
               </span>
-              <span class="cat-count">${cat.items.length}</span>
+              <span class="cat-count">${queryLower ? `${filteredItems.length}/${cat.items.length}` : cat.items.length}</span>
             </div>
             <div class="cat-tools">
               <button class="icon-btn" title="编辑分类名称" onclick="promptRenameCategory('${cat.id}')">✎</button>
@@ -1487,7 +2054,6 @@
 
         grid.appendChild(col);
 
-        // 绑定单条输入框的实时查重与回车事件
         if (!isBatch) {
           const inputEl = document.getElementById(`input-${cat.id}`);
           inputEl.addEventListener('input', () => checkDuplicateLive(cat.id, inputEl.value));
@@ -1503,49 +2069,66 @@
       document.getElementById('totalCountText').textContent = `共 ${totalItems} 条素材`;
     }
 
-    function highlightMatch(text, queryLower) {
-      const safeText = escapeHtml(text);
-      if (!queryLower) return safeText;
-      const escapedQuery = escapeHtml(queryLower).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(${escapedQuery})`, 'gi');
-      return safeText.replace(regex, '<mark>$1</mark>');
-    }
-
-    // 3.3 渲染灵感收藏夹
+    // 3.3 渲染灵感收藏夹（支持搜索过滤与高亮 + AI 提示词复制）
     function renderFavorites() {
       const listEl = document.getElementById('favList');
       const countEl = document.getElementById('favCountText');
       const toggleBtn = document.getElementById('toggleFavBtn');
+      const queryLower = searchQuery.trim().toLowerCase();
 
-      countEl.textContent = `已存 ${appState.favorites.length} 个脑洞`;
-      toggleBtn.textContent = appState.favoritesExpanded ? '收起 ▴' : '展开 ▾';
-      listEl.classList.toggle('collapsed', !appState.favoritesExpanded);
+      const filteredFavs = queryLower
+        ? appState.favorites.filter(fav => {
+            const inCombo = fav.combo.some(c => c.text.toLowerCase().includes(queryLower));
+            const inNote = (fav.note || '').toLowerCase().includes(queryLower);
+            return inCombo || inNote;
+          })
+        : appState.favorites;
+
+      countEl.textContent = queryLower
+        ? `匹配 ${filteredFavs.length} / ${appState.favorites.length} 个脑洞`
+        : `已存 ${appState.favorites.length} 个脑洞`;
+
+      const shouldExpand = appState.favoritesExpanded || (!!queryLower && filteredFavs.length > 0);
+      toggleBtn.textContent = shouldExpand ? '收起 ▴' : '展开 ▾';
+      listEl.classList.toggle('collapsed', !shouldExpand);
 
       if (appState.favorites.length === 0) {
         listEl.innerHTML = `<div class="fav-empty">还没有收藏的灵感组合。点击上方「♡ 收藏当前组合」即可将绝妙脑洞存到这里。</div>`;
         return;
       }
 
+      if (queryLower && filteredFavs.length === 0) {
+        listEl.innerHTML = `<div class="fav-empty">灵感收藏夹中无匹配内容</div>`;
+        return;
+      }
+
       listEl.innerHTML = '';
-      appState.favorites.forEach(fav => {
+      filteredFavs.forEach(fav => {
         const card = document.createElement('div');
         card.className = 'fav-card';
 
         const tagsHtml = fav.combo.map((c, idx) => {
-          const color = MORANDI_PALETTE[c.colorIdx % MORANDI_PALETTE.length];
+          const bg = c.isQuickNote ? 'var(--note-bg)' : MORANDI_PALETTE[c.colorIdx % MORANDI_PALETTE.length].bg;
+          const borderStyle = c.isQuickNote ? 'border:1px solid var(--note-border);' : '';
           const sep = idx < fav.combo.length - 1 ? '<span class="fav-sep">×</span>' : '';
-          return `<span class="fav-tag" style="background:${color.bg}">${escapeHtml(c.text)}</span>${sep}`;
+          return `<span class="fav-tag" style="background:${bg};${borderStyle}">${highlightMatch(c.text, queryLower)}</span>${sep}`;
         }).join('');
+
+        const noteMatchHtml = (queryLower && (fav.note || '').toLowerCase().includes(queryLower))
+          ? `<div class="fav-note-match-preview">速记命中：${highlightMatch(fav.note, queryLower)}</div>`
+          : '';
 
         card.innerHTML = `
           <div class="fav-top">
             <div class="fav-tags">${tagsHtml}</div>
             <div class="fav-meta-actions">
               <span class="fav-time">${escapeHtml(fav.createdAt)}</span>
+              <button class="btn-notion" style="padding:4px 9px; font-size:12px;" onclick="copyFavoritePrompt('${fav.id}')" title="生成 AI 短篇大纲提示词">🤖 AI 提示词</button>
               <button class="btn-notion" style="padding:4px 9px; font-size:12px;" onclick="copyFavorite('${fav.id}')">📋 复制</button>
               <button class="icon-btn danger" title="删除收藏" onclick="deleteFavorite('${fav.id}')">🗑</button>
             </div>
           </div>
+          ${noteMatchHtml}
           <div class="fav-note-wrap">
             <span class="fav-note-icon">📝</span>
             <textarea class="fav-note" placeholder="在这里速记一句话脑洞、开头钩子或反转思路（自动保存）...">${escapeHtml(fav.note || '')}</textarea>
@@ -1570,8 +2153,153 @@
     }
 
     /* ==========================================================================
-       4. 核心交互逻辑：随机抽取 / 查重录入 / 收藏夹操作
+       3.5 闪念随记核心交互：新增 / 送入抽取台 / 归类转正 / 删除
        ========================================================================== */
+    const quickNoteInput = document.getElementById('quickNoteInput');
+
+    function addQuickNote() {
+      const text = quickNoteInput.value.trim();
+      if (!text) return;
+
+      const exists = appState.quickNotes.some(n => n.text.trim().toLowerCase() === text.toLowerCase());
+      if (exists) {
+        showToast('这条灵感随记已经记录过了');
+        return;
+      }
+
+      const newNote = {
+        id: 'qn_' + Date.now(),
+        text,
+        createdAt: formatTime(new Date())
+      };
+      appState.quickNotes.unshift(newNote);
+
+      // 若抽取台随记槽为空，自动填充第一条
+      if (!appState.drawnQuickNote.text) {
+        appState.drawnQuickNote.text = text;
+      }
+
+      quickNoteInput.value = '';
+      autoResizeTextarea(quickNoteInput);
+      saveState();
+      renderAll();
+      showToast('已记入闪念随记');
+    }
+
+    quickNoteInput.addEventListener('input', () => autoResizeTextarea(quickNoteInput));
+    quickNoteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        addQuickNote();
+      }
+    });
+    document.getElementById('addQuickNoteBtn').addEventListener('click', addQuickNote);
+
+    document.getElementById('toggleQuickNoteListBtn').addEventListener('click', () => {
+      quickNotesExpanded = !quickNotesExpanded;
+      renderQuickNotes();
+    });
+
+    window.sendQuickNoteToSlot = function(noteId) {
+      const note = appState.quickNotes.find(n => n.id === noteId);
+      if (!note) return;
+      pushDrawHistory();
+      appState.includeQuickNotesInDraw = true;
+      appState.drawnQuickNote.text = note.text;
+      saveState();
+      renderSlotStage();
+      updateUndoButton();
+      showToast('已将该条随记放入抽取台');
+      scrollToElement('slotSection');
+    };
+
+    window.deleteQuickNote = function(noteId) {
+      const note = appState.quickNotes.find(n => n.id === noteId);
+      if (!note) return;
+      appState.quickNotes = appState.quickNotes.filter(n => n.id !== noteId);
+      if (appState.drawnQuickNote.text === note.text) {
+        appState.drawnQuickNote.text = appState.quickNotes[0]?.text || '';
+      }
+      saveState();
+      renderAll();
+      showToast('已删除该条随记');
+    };
+
+    window.openPromoteModal = function(noteId) {
+      const note = appState.quickNotes.find(n => n.id === noteId);
+      if (!note) return;
+      promotingNoteId = noteId;
+      document.getElementById('promotePreview').textContent = note.text;
+
+      const listEl = document.getElementById('promoteCatList');
+      listEl.innerHTML = appState.categories.map(cat => {
+        const color = MORANDI_PALETTE[cat.colorIdx % MORANDI_PALETTE.length];
+        return `
+          <button class="modal-action-item" onclick="confirmPromoteToCategory('${cat.id}')">
+            <div class="modal-action-info" style="display:flex; align-items:center; gap:8px;">
+              <span class="color-dot" style="background:${color.dot}"></span>
+              <strong>${escapeHtml(cat.name)}</strong>
+            </div>
+            <span style="font-size:12px; color:var(--text-muted);">${cat.items.length} 条 →</span>
+          </button>
+        `;
+      }).join('');
+
+      openModal('promoteModal');
+    };
+
+    window.confirmPromoteToCategory = function(catId) {
+      const note = appState.quickNotes.find(n => n.id === promotingNoteId);
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!note || !cat) {
+        closeModal('promoteModal');
+        return;
+      }
+
+      const dup = detectDuplicate(catId, note.text);
+      if (dup.type === 'exact') {
+        showToast(`「${cat.name}」中已存在相同词条`);
+        return;
+      }
+
+      cat.items.unshift(note.text);
+      if (!appState.drawn[catId]?.text) {
+        appState.drawn[catId] = { text: note.text, locked: false };
+      }
+
+      const shouldRemove = document.getElementById('removeAfterPromoteCheckbox').checked;
+      if (shouldRemove) {
+        appState.quickNotes = appState.quickNotes.filter(n => n.id !== note.id);
+        if (appState.drawnQuickNote.text === note.text) {
+          appState.drawnQuickNote.text = appState.quickNotes[0]?.text || '';
+        }
+      }
+
+      promotingNoteId = null;
+      saveState();
+      renderAll();
+      closeModal('promoteModal');
+      showToast(`已归类到「${cat.name}」`);
+    };
+
+    /* ==========================================================================
+       4. 核心交互逻辑：随机抽取 / 历史回溯 / AI 提示词 / 查重录入 / 收藏夹操作
+       ========================================================================== */
+    function pushDrawHistory() {
+      const snapshot = {
+        drawn: JSON.parse(JSON.stringify(appState.drawn)),
+        drawnQuickNote: JSON.parse(JSON.stringify(appState.drawnQuickNote))
+      };
+      drawHistory.push(snapshot);
+      if (drawHistory.length > 15) drawHistory.shift();
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById('undoDrawBtn');
+      if (btn) btn.disabled = drawHistory.length === 0;
+    }
+
     function pickRandomItem(items, currentText) {
       if (items.length === 0) return '';
       if (items.length === 1) return items[0];
@@ -1580,40 +2308,70 @@
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
-    function rollCategories(catIds) {
+    function rollSlots(slotIds) {
       if (isRolling) return;
-      const targetCats = appState.categories.filter(c => catIds.includes(c.id) && c.items.length > 0);
-      if (targetCats.length === 0) {
-        showToast('所有卡片均已锁定，或当前分类暂无素材');
+
+      const targetTargets = [];
+      slotIds.forEach(id => {
+        if (id === QUICK_NOTE_SLOT_ID) {
+          if (appState.includeQuickNotesInDraw && appState.quickNotes.length > 0 && !appState.drawnQuickNote.locked) {
+            targetTargets.push({
+              id: QUICK_NOTE_SLOT_ID,
+              items: appState.quickNotes.map(n => n.text),
+              isQuickNote: true
+            });
+          }
+        } else {
+          const cat = appState.categories.find(c => c.id === id);
+          if (cat && !appState.disabledPoolIds.includes(cat.id) && cat.items.length > 0 && !(appState.drawn[cat.id]?.locked)) {
+            targetTargets.push({
+              id: cat.id,
+              items: cat.items,
+              isQuickNote: false
+            });
+          }
+        }
+      });
+
+      if (targetTargets.length === 0) {
+        showToast('没有可抽取的未锁定卡片（或已选池子暂无内容）');
         return;
       }
 
+      pushDrawHistory();
       isRolling = true;
       let ticks = 0;
       const maxTicks = 7;
 
-      targetCats.forEach(cat => {
-        const el = document.getElementById(`slot-val-${cat.id}`);
+      targetTargets.forEach(t => {
+        const el = document.getElementById(`slot-val-${t.id}`);
         if (el) el.classList.add('rolling');
       });
 
       const timer = setInterval(() => {
         ticks++;
-        targetCats.forEach(cat => {
-          const el = document.getElementById(`slot-val-${cat.id}`);
+        targetTargets.forEach(t => {
+          const el = document.getElementById(`slot-val-${t.id}`);
           if (el) {
-            const tempItem = cat.items[Math.floor(Math.random() * cat.items.length)];
-            el.textContent = tempItem;
+            el.textContent = t.items[Math.floor(Math.random() * t.items.length)];
           }
         });
 
         if (ticks >= maxTicks) {
           clearInterval(timer);
-          targetCats.forEach(cat => {
-            const currentText = appState.drawn[cat.id]?.text || '';
-            const finalText = pickRandomItem(cat.items, currentText);
-            appState.drawn[cat.id] = { text: finalText, locked: false };
-            const el = document.getElementById(`slot-val-${cat.id}`);
+          targetTargets.forEach(t => {
+            const currentText = t.isQuickNote
+              ? (appState.drawnQuickNote.text || '')
+              : (appState.drawn[t.id]?.text || '');
+            const finalText = pickRandomItem(t.items, currentText);
+
+            if (t.isQuickNote) {
+              appState.drawnQuickNote = { text: finalText, locked: false };
+            } else {
+              appState.drawn[t.id] = { text: finalText, locked: false };
+            }
+
+            const el = document.getElementById(`slot-val-${t.id}`);
             if (el) {
               el.textContent = finalText;
               el.classList.remove('rolling', 'empty');
@@ -1627,22 +2385,53 @@
 
     // 全部随机抽取
     document.getElementById('drawAllBtn').addEventListener('click', () => {
-      const unlockedIds = appState.categories
-        .filter(c => !(appState.drawn[c.id] && appState.drawn[c.id].locked))
+      const ids = appState.categories
+        .filter(c => !appState.disabledPoolIds.includes(c.id))
         .map(c => c.id);
-      rollCategories(unlockedIds);
+      if (appState.includeQuickNotesInDraw) {
+        ids.push(QUICK_NOTE_SLOT_ID);
+      }
+      rollSlots(ids);
     });
 
-    // 收藏当前组合
-    document.getElementById('favCurrentBtn').addEventListener('click', () => {
+    // 回退上一组
+    document.getElementById('undoDrawBtn').addEventListener('click', () => {
+      if (drawHistory.length === 0 || isRolling) return;
+      const prev = drawHistory.pop();
+      appState.drawn = prev.drawn;
+      appState.drawnQuickNote = prev.drawnQuickNote;
+      saveState();
+      renderSlotStage();
+      updateUndoButton();
+      showToast('已恢复上一组抽取结果');
+    });
+
+    // 获取当前抽取台有效组合
+    function getCurrentDrawnCombo() {
       const combo = appState.categories
+        .filter(cat => !appState.disabledPoolIds.includes(cat.id))
         .map(cat => ({
           catName: cat.name,
           colorIdx: cat.colorIdx,
-          text: appState.drawn[cat.id]?.text || ''
+          text: appState.drawn[cat.id]?.text || '',
+          isQuickNote: false
         }))
         .filter(c => c.text);
 
+      if (appState.includeQuickNotesInDraw && appState.drawnQuickNote.text) {
+        combo.push({
+          catName: '💡 突发灵感',
+          colorIdx: 1,
+          text: appState.drawnQuickNote.text,
+          isQuickNote: true
+        });
+      }
+      return combo;
+    }
+
+    // 收藏当前组合
+    document.getElementById('favCurrentBtn').addEventListener('click', () => {
+      const combo = getCurrentDrawnCombo();
       if (combo.length === 0) {
         showToast('当前抽取台为空，无法收藏');
         return;
@@ -1660,8 +2449,40 @@
       showToast('已收藏到下方「灵感收藏夹」');
     });
 
+    // 生成结构化 AI 扩写提示词
+    function buildAiPrompt(combo, extraNote = '') {
+      const lines = combo.map(c => `- ${c.catName}：${c.text}`).join('\n');
+      const noteBlock = extraNote.trim() ? `\n- 我的补充脑洞：${extraNote.trim()}` : '';
+      return `请你作为资深爆款短篇小说编辑，根据以下核心设定元素，帮我构思一个强冲突、快节奏、情绪拉满的短篇故事大纲：
+
+${lines}${noteBlock}
+
+请按以下结构输出：
+1. **3 个高点击率爆款标题**（带强烈悬念或情绪反差）
+2. **黄金开头（300字内）**：直接切入高压冲突现场，第一句就立住人物关系与核心筹码
+3. **三幕反转剧情大纲**（打压憋屈 → 暗中反击/信息差 → 极致打脸爽点收尾）
+4. **1-2 句适合放在高潮处的金句台词**`;
+    }
+
+    document.getElementById('copyPromptCurrentBtn').addEventListener('click', () => {
+      const combo = getCurrentDrawnCombo();
+      if (combo.length === 0) {
+        showToast('当前抽取台为空，无法生成提示词');
+        return;
+      }
+      copyToClipboard(buildAiPrompt(combo), '已复制 AI 扩写提示词，直接粘贴给 AI 即可出大纲');
+    });
+
+    window.copyFavoritePrompt = function(favId) {
+      const fav = appState.favorites.find(f => f.id === favId);
+      if (!fav) return;
+      copyToClipboard(buildAiPrompt(fav.combo, fav.note || ''), '已复制该收藏的 AI 扩写提示词');
+    };
+
     // 送入抽取台
     window.sendToSlot = function(catId, text) {
+      pushDrawHistory();
+      appState.disabledPoolIds = appState.disabledPoolIds.filter(id => id !== catId);
       if (!appState.drawn[catId]) {
         appState.drawn[catId] = { text, locked: false };
       } else {
@@ -1669,10 +2490,11 @@
       }
       saveState();
       renderSlotStage();
+      updateUndoButton();
       showToast(`已将「${text}」放入抽取台`);
     };
 
-    // 智能查重检测（返回 { type: 'exact' | 'similar' | 'ok', match: string }）
+    // 智能查重检测
     function detectDuplicate(catId, rawText) {
       const text = rawText.trim();
       if (!text) return { type: 'empty' };
@@ -1680,12 +2502,10 @@
 
       const currentCat = appState.categories.find(c => c.id === catId);
       if (currentCat) {
-        // 1. 当前分类精确查重
         const exact = currentCat.items.find(i => i.trim().toLowerCase() === lower);
         if (exact) return { type: 'exact', match: exact, scope: '当前分类' };
       }
 
-      // 2. 全库精确查重或相似词检测（包含关系，长度>=2）
       if (text.length >= 2) {
         for (const cat of appState.categories) {
           for (const item of cat.items) {
@@ -1742,7 +2562,6 @@
       saveState();
       renderAll();
 
-      // 重新聚焦输入框方便连续录入
       const nextInput = document.getElementById(`input-${catId}`);
       if (nextInput) nextInput.focus();
       showToast(`已录入「${text}」`);
@@ -1818,6 +2637,7 @@
       appState.favorites = appState.favorites.filter(f => f.id !== favId);
       saveState();
       renderFavorites();
+      updateSearchStatusBar();
       showToast('已删除该条收藏');
     };
 
@@ -1916,6 +2736,7 @@
         confirmText: '确认删除',
         onConfirm: () => {
           appState.categories = appState.categories.filter(c => c.id !== catId);
+          appState.disabledPoolIds = appState.disabledPoolIds.filter(id => id !== catId);
           delete appState.drawn[catId];
           saveState();
           renderAll();
@@ -1925,26 +2746,117 @@
     };
 
     /* ==========================================================================
-       6. 全局搜索 / 导出备份 / 工具函数
+       6. 全局搜索修复（全库+随记+收藏夹 实时统计 + 回车平滑定位）
        ========================================================================== */
     const searchInput = document.getElementById('globalSearch');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
 
-    searchInput.addEventListener('input', () => {
+    function getSearchStats(queryLower) {
+      if (!queryLower) return { notes: 0, items: 0, favs: 0, total: 0 };
+      const notes = appState.quickNotes.filter(n => n.text.toLowerCase().includes(queryLower)).length;
+      let items = 0;
+      appState.categories.forEach(cat => {
+        items += cat.items.filter(i => i.toLowerCase().includes(queryLower)).length;
+      });
+      const favs = appState.favorites.filter(fav =>
+        fav.combo.some(c => c.text.toLowerCase().includes(queryLower)) ||
+        (fav.note || '').toLowerCase().includes(queryLower)
+      ).length;
+      return { notes, items, favs, total: notes + items + favs };
+    }
+
+    function updateSearchStatusBar() {
+      const bar = document.getElementById('searchStatusBar');
+      const textEl = document.getElementById('searchStatusText');
+      const jumpEl = document.getElementById('searchJumpLinks');
+      const queryLower = searchQuery.trim().toLowerCase();
+
+      if (!queryLower) {
+        bar.classList.remove('visible');
+        return;
+      }
+
+      const stats = getSearchStats(queryLower);
+      bar.classList.add('visible');
+
+      if (stats.total === 0) {
+        textEl.textContent = `未找到包含「${searchQuery.trim()}」的素材、随记或收藏`;
+        jumpEl.innerHTML = '';
+        return;
+      }
+
+      textEl.textContent = `搜索「${searchQuery.trim()}」共命中 ${stats.total} 处：`;
+      const btns = [];
+      if (stats.notes > 0) {
+        btns.push(`<button class="search-jump-btn" onclick="scrollToElement('quickNoteSection')">💡 闪念随记 (${stats.notes})</button>`);
+      }
+      if (stats.items > 0) {
+        btns.push(`<button class="search-jump-btn" onclick="scrollToElement('librarySection')">🧱 素材库 (${stats.items})</button>`);
+      }
+      if (stats.favs > 0) {
+        btns.push(`<button class="search-jump-btn" onclick="scrollToElement('favSection')">🗂️ 收藏夹 (${stats.favs})</button>`);
+      }
+      jumpEl.innerHTML = btns.join('');
+    }
+
+    window.scrollToElement = function(elementId) {
+      const target = document.getElementById(elementId);
+      if (!target) return;
+      const navbarHeight = document.querySelector('.navbar')?.offsetHeight || 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - navbarHeight - 14;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      target.classList.remove('search-highlight-flash');
+      void target.offsetWidth;
+      target.classList.add('search-highlight-flash');
+    };
+
+    function runGlobalSearch() {
       searchQuery = searchInput.value;
       clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+      renderQuickNotes();
       renderLibrary();
+      renderFavorites();
+      updateSearchStatusBar();
+    }
+
+    searchInput.addEventListener('compositionstart', () => { isComposingSearch = true; });
+    searchInput.addEventListener('compositionend', () => {
+      isComposingSearch = false;
+      runGlobalSearch();
+    });
+    searchInput.addEventListener('input', () => {
+      if (!isComposingSearch) runGlobalSearch();
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runGlobalSearch();
+        const stats = getSearchStats(searchQuery.trim().toLowerCase());
+        if (stats.total === 0) {
+          showToast('未找到匹配内容');
+        } else if (stats.items > 0) {
+          scrollToElement('librarySection');
+        } else if (stats.notes > 0) {
+          scrollToElement('quickNoteSection');
+        } else if (stats.favs > 0) {
+          scrollToElement('favSection');
+        }
+      } else if (e.key === 'Escape') {
+        searchInput.value = '';
+        runGlobalSearch();
+        searchInput.blur();
+      }
     });
 
     clearSearchBtn.addEventListener('click', () => {
       searchInput.value = '';
-      searchQuery = '';
-      clearSearchBtn.style.display = 'none';
-      renderLibrary();
+      runGlobalSearch();
       searchInput.focus();
     });
 
-    // 模态框控制
+    /* ==========================================================================
+       6.2 导出备份与模态框工具
+       ========================================================================== */
     function openModal(id) {
       document.getElementById(id).classList.add('open');
     }
@@ -1989,7 +2901,7 @@
           if (!parsed || !Array.isArray(parsed.categories) || parsed.categories.length === 0) {
             throw new Error('格式不正确');
           }
-          appState = parsed;
+          appState = normalizeState(parsed);
           saveState();
           renderAll();
           closeModal('backupModal');
@@ -2012,11 +2924,14 @@
         const row = appState.categories.map(c => (c.items[i] || '').replace(/\|/g, '\\|'));
         md += `| ${row.join(' | ')} |\n`;
       }
-      copyToClipboard(md, '已复制 Markdown 表格，可直接粘贴到 Notion');
+      if (appState.quickNotes.length > 0) {
+        md += `\n### 💡 闪念随记\n` + appState.quickNotes.map(n => `- ${n.text} *(${n.createdAt})*`).join('\n');
+      }
+      copyToClipboard(md, '已复制 Markdown 表格与随记，可直接粘贴到 Notion');
       closeModal('backupModal');
     });
 
-    // 恢复默认预置素材（二次点击确认）
+    // 恢复默认预置素材
     function resetResetButton() {
       resetConfirmStep = false;
       document.getElementById('resetDefaultTitle').textContent = '恢复默认预置素材';
@@ -2027,9 +2942,10 @@
       if (!resetConfirmStep) {
         resetConfirmStep = true;
         document.getElementById('resetDefaultTitle').textContent = '⚠ 再次点击确认重置';
-        document.getElementById('resetDefaultDesc').textContent = '此操作将覆盖你当前的所有素材和收藏记录';
+        document.getElementById('resetDefaultDesc').textContent = '此操作将覆盖你当前的所有素材、随记和收藏记录';
       } else {
         appState = getDefaultState();
+        drawHistory = [];
         saveState();
         renderAll();
         closeModal('backupModal');
@@ -2037,8 +2953,18 @@
       }
     });
 
-    // 剪贴板复制工具（兼容离线与 iFrame 环境）
+    // 剪贴板复制工具
     function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -2070,7 +2996,7 @@
     }
 
     /* ==========================================================================
-       6.5 GitHub Gist 双向云同步模块
+       6.5 GitHub Gist 双向云同步模块（完全兼容原有配置与数据结构）
        ========================================================================== */
     function renderSyncModal() {
       document.getElementById('gistTokenInput').value = syncConfig.token || '';
@@ -2202,8 +3128,8 @@
           throw new Error('云端数据格式不正确');
         }
 
-        appState = parsed;
-        saveState(true); // 跳过自动推送避免循环
+        appState = normalizeState(parsed);
+        saveState(true);
         renderAll();
 
         syncConfig.lastSyncAt = formatTime(new Date());
